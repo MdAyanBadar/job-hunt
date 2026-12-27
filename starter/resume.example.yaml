@@ -1,0 +1,43 @@
+# Your general ("base") resume, built from profile.yaml. Every job folder starts as a copy of this.
+# Build it with:  .venv/bin/python tools/jobctl.py build resume/_base
+#
+# Rules (the build checks them):
+#   - `from: id`               -> the bank text is used as is
+#   - `from: [ids]` + `text:`  -> your rewording; every number in it must appear in the cited bank text
+#   - skills must come from profile.yaml skills_pool
+
+location_line: Bengaluru, India
+max_pages: 1
+page_break_before_projects: false
+page_break_before_skills: false
+
+summary: >-
+  Software engineer building \textbf{production LLM features} in Python: RAG search, tool-calling agents and
+  evaluation pipelines on FastAPI and PostgreSQL, backed by automated tests and CI.
+
+experience:
+  - ref: example_analytics
+    groups:
+      - heading: LLM features \& retrieval
+        bullets:
+          - from: ea_rag_search
+          - from: ea_agent
+          - from: ea_eval
+      - heading: Backend \& quality
+        bullets:
+          - from: ea_latency
+          - from: ea_ci
+  - ref: example_intern
+    bullets:
+      - from: sl_dashboard
+      - from: sl_etl
+
+projects:
+  - ref: doc_chat
+    bullets:
+      - from: dc_main
+  - ref: job_bot
+    bullets:
+      - from: pt_main
+
+# leave out `skills:` to use profile.yaml skills_default

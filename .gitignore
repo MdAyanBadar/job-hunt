@@ -1,0 +1,22 @@
+# Allow-list: ignore everything, then un-ignore the tool itself.
+# Your personal data (profile.yaml, resume/, jobs/, any PDFs) stays on your machine.
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/CLAUDE.md
+!/requirements.txt
+!/tools/
+!/templates/
+!/starter/
+!/docs/
+!/.claude/
+/.claude/*
+!/.claude/skills/
+
+__pycache__/
+*.pyc
+*.aux
+*.log
+*.out
+.claude/settings.local.json

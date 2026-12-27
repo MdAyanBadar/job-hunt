@@ -1,0 +1,159 @@
+# =====================================================================
+# profile.yaml: YOUR bullet bank. The single source of truth for every resume.
+#
+# This is an EXAMPLE for a made-up person (Alex Morgan). Replace it with your own:
+#   - easiest: open Claude Code in this folder and run  /setup path/to/your_resume.pdf
+#   - or copy this file to profile.yaml and edit it by hand.
+#
+# How it is used
+#   - Every tailored resume cites bullets from here by id (`from: <id>`).
+#   - `jobctl.py build` REFUSES a resume whose numbers are not in the cited bullet,
+#     whose skills are not in `skills_pool`, or that contains a `never_include` term.
+#     So the AI can reword and reorder your work, but it cannot invent it.
+#   - Text is LaTeX: escape & % $ # _ as \& \% \$ \# \_ ; use \textbf{} for bold,
+#     -- for date ranges, $\times$ for x, $\sim$ for ~.
+#   - Add new achievements HERE first (new bullet id), then use them in resumes.
+# =====================================================================
+
+# Words that must never appear in any resume (old employers, side work, anything private).
+never_include:
+  - Example Side Gig
+
+header:
+  name: Alex Morgan
+  first_name: Alex
+  last_name: Morgan
+  location: Bengaluru, India
+  phone: "+91-90000-00000"
+  email: alex.morgan@example.com
+  current_company: Example Analytics Pvt. Ltd.
+  current_title: Software Engineer (AI)
+  resume_filename: Alex_Morgan_Resume      # every built PDF gets this name
+  links:
+    - {label: LinkedIn, url: "https://linkedin.com/in/example"}
+    - {label: GitHub, url: "https://github.com/example"}
+    - {label: Portfolio, url: "https://example.com"}
+
+# Short true facts that are not resume bullets but help with summaries and form answers.
+confirmed_facts:
+  - id: fact_experience_years
+    text: About 2 years of professional experience (Example Analytics since Jan 2025, plus a 6-month internship in 2024).
+  - id: fact_team
+    text: Works in a distributed team across two time zones.
+
+experience:
+  - id: example_analytics
+    title: Software Engineer (AI)
+    org: Example Analytics Pvt.\ Ltd., Bengaluru
+    dates: Jan 2025 -- Present
+    bullets:
+      # tags help the AI pick bullets for a job; they are not printed.
+      - id: ea_rag_search
+        tags: [rag, retrieval, llm, python]
+        text: >-
+          Built a \textbf{RAG search assistant} over 40,000 support articles (FastAPI, PostgreSQL + pgvector,
+          OpenAI embeddings), answering 1,200 internal questions a week with source citations.
+      - id: ea_eval
+        tags: [evaluation, llm, testing]
+        text: >-
+          Created a 150-question evaluation set and an LLM-as-judge script that raised answer accuracy
+          from 71\% to 88\% across three prompt and retrieval iterations.
+      - id: ea_latency
+        tags: [performance, backend]
+        text: >-
+          Cut p95 API latency from 2.4s to 600ms by adding Redis caching and batching embedding calls.
+      - id: ea_agent
+        tags: [agents, llm, automation]
+        text: >-
+          Shipped a \textbf{tool-calling agent} (LangGraph) that drafts ticket replies and files bugs in Jira,
+          with a human approval step before anything is sent.
+      - id: ea_ci
+        tags: [testing, devops]
+        text: >-
+          Added 320 pytest tests and a GitHub Actions pipeline with Docker builds, taking coverage from 35\% to 78\%.
+
+  - id: example_intern
+    title: Software Engineering Intern
+    org: Sample Labs, Pune
+    dates: Jan 2024 -- Jun 2024
+    bullets:
+      - id: sl_dashboard
+        tags: [frontend, react]
+        text: >-
+          Built a React + TypeScript analytics dashboard used by 25 account managers, replacing weekly spreadsheets.
+      - id: sl_etl
+        tags: [data, python]
+        text: >-
+          Wrote Python ETL jobs that load 2 million rows a day from CSV exports into PostgreSQL.
+
+projects:
+  - id: doc_chat
+    name: DocChat -- Chat with your PDFs
+    links:
+      - {label: GitHub, url: "https://github.com/example/docchat"}
+    stack: [Python, LangChain, ChromaDB, Streamlit]
+    bullets:
+      - id: dc_main
+        text: >-
+          Open-source RAG app that indexes PDFs into ChromaDB and answers questions with page citations; 120 GitHub stars.
+  - id: job_bot
+    name: Price Tracker
+    links:
+      - {label: GitHub, url: "https://github.com/example/price-tracker"}
+    stack: [Node.js, Playwright, MongoDB]
+    bullets:
+      - id: pt_main
+        text: >-
+          Scrapes 15 shopping sites daily and sends a Telegram alert when a watched item drops in price.
+
+# Every skill you can HONESTLY list. Tailored skill lines are checked against this pool.
+skills_pool:
+  languages: [Python, TypeScript, JavaScript, SQL]
+  ai_llm: [LLMs, RAG, embeddings, semantic search, LangChain, LangGraph, OpenAI API, Prompt Engineering,
+           LLM evaluation, LLM-as-judge, AI agents, tool calling]
+  backend: [FastAPI, Node.js, REST APIs, Redis]
+  data: [PostgreSQL, pgvector, ChromaDB, MongoDB, Pandas]
+  frontend: [React, Streamlit]
+  engineering: [Git, Docker, GitHub Actions, CI/CD, pytest, Linux, Playwright]
+  cloud: [AWS]
+
+# Default skill lines for your general resume. /apply reshapes them per job.
+skills_default:
+  - {label: Languages, items: "Python, TypeScript, JavaScript, SQL"}
+  - {label: AI / LLM, items: "RAG, LangGraph, LangChain, embeddings, LLM evaluation, Prompt Engineering, tool calling"}
+  - {label: Backend \& Data, items: "FastAPI, Node.js, REST APIs, PostgreSQL, pgvector, Redis, MongoDB"}
+  - {label: Engineering, items: "Git, Docker, GitHub Actions, pytest, Linux, AWS"}
+
+education:
+  - degree: B.Tech, Computer Science
+    school: Example Institute of Technology
+    dates: 2020 -- 2024
+    detail: CGPA 8.1/10
+
+certifications:
+  - Example Cloud Practitioner Certificate
+
+# Summaries you like, used as STYLE references (a new summary is written for each job).
+summary_examples:
+  general: >-
+    Software engineer building \textbf{production LLM features} in Python: RAG search, tool-calling agents and
+    evaluation pipelines on FastAPI and PostgreSQL, backed by automated tests and CI.
+
+# What /find-jobs looks for.
+preferences:
+  roles: [AI Engineer, LLM Engineer, Backend Engineer (AI)]
+  experience_years: 2            # your real years; fit is judged against this
+  locations: [Bengaluru, Remote India]
+  remote: "remote roles open to India"
+  work_modes: [remote, hybrid]
+  avoid: [senior / lead roles, 5+ years]
+  min_fit_pct: 60
+
+# Answers for application forms. Fill these in yourself; null means "ask me", never guessed.
+application_defaults:
+  notice_period: null        # e.g. "30 days"
+  current_ctc: null          # current salary
+  expected_ctc: null         # expected salary
+  open_to_relocation: null
+  nationality: null
+  work_authorization: null   # e.g. "Indian citizen; needs visa sponsorship for the US"
